@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220">\n<link rel="manifest" href="./manifest.webmanifest">\n<link rel="apple-touch-icon" href="./giftly-icon-192.png">
+<meta name="description" content="GIFTLY — a Nigerian gift-card marketplace preview. Explore the catalogue and help test the experience.">
+<title>GIFTLY — Gift cards, made simple</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f32;--panel2:#192840;--text:#f4f7fb;--muted:#9aabc2;--green:#8ee6b0;--line:#293952;--warn:#f3d79d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 90% 0%,#203c43 0,transparent 28%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px max(5vw,20px);border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b1220ed;backdrop-filter:blur(12px);z-index:2}
+.logo{font-size:24px;font-weight:900;letter-spacing:1px}.logo span{color:var(--green)}.pill{border:1px solid #365447;color:var(--green);border-radius:30px;padding:6px 11px;font-size:12px;white-space:nowrap}
+main{max-width:1120px;margin:auto;padding:34px 22px 70px}.hero{display:flex;justify-content:space-between;gap:28px;align-items:center;padding:34px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,#172b39,#142035 65%,#203b36)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px}.hero p{color:var(--muted);max-width:570px;margin:0 0 22px}.hero-mark{font-size:86px;filter:drop-shadow(0 12px 22px #0008)}
+.btn{background:var(--green);color:#092015;border:0;border-radius:12px;padding:12px 17px;font-weight:800;cursor:pointer}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}.btn:focus-visible,input:focus-visible,textarea:focus-visible,.filter:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:34px 0 16px;gap:12px}h2{font-size:22px;margin:0}.muted{color:var(--muted)}
+.searchrow{display:flex;gap:10px;flex-wrap:wrap}.searchrow input{flex:1;min-width:190px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:white}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}.filter{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:8px 13px;cursor:pointer}.filter.active{background:#254236;color:var(--green);border-color:#47745c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#54715f}.brand{height:92px;border-radius:13px;display:grid;place-items:center;font-size:30px;font-weight:900;margin-bottom:15px;letter-spacing:-1px}.amazon{background:#26313b;color:#ffbd69}.apple{background:#30333a}.google{background:#243b52}.steam{background:#26374c}.playstation{background:#24365d}.xbox{background:#234638}.card h3{margin:0 0 3px}.card p{margin:0 0 14px;color:var(--muted);font-size:13px}.card button{width:100%}
+.notice{margin-top:25px;padding:15px 17px;border:1px solid #65502c;background:#2c2619;color:var(--warn);border-radius:14px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.stat b{display:block;font-size:19px}.stat span{color:var(--muted);font-size:12px}
+.panel{margin-top:20px}.panel p{color:var(--muted);margin:7px 0 0}.steps{padding-left:20px;color:var(--muted)}.steps li{margin:7px 0}
+.feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}select,input,textarea{width:100%;background:#0d1829;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:var(--text);font:inherit}textarea{min-height:105px;resize:vertical}.feedback-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.small{font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:25px;text-align:center;color:var(--muted);font-size:12px}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;max-width:440px;width:calc(100% - 30px);padding:24px}dialog::backdrop{background:#000a}dialog h2{margin-bottom:10px}dialog p{color:var(--muted)}.close{float:right;background:transparent;color:white;border:0;font-size:23px;cursor:pointer}
+a{color:var(--green)}
+@media(max-width:650px){header{align-items:flex-start;flex-wrap:wrap}.hero{padding:25px}.hero-mark{font-size:58px}.stats{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}.feedback-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-label="GIFTLY">GIFT<span>LY</span></div>
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+    <span class="muted" style="font-size:12px">Designed by <b style="color:var(--green);letter-spacing:.5px">ANDY YOUNG</b></span>
+    <div class="pill">● CLOSED BETA PREVIEW</div>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <div class="pill" style="display:inline-block;margin-bottom:17px">YOUR DIGITAL GIFT CARD HUB</div>
+    <h1>Give something<br><span style="color:var(--green)">they’ll love.</span></h1>
+    <p>Explore popular digital gift cards in one simple place. Help us test the GIFTLY experience before a real marketplace launch.</p>
+    <button class="btn" onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">Explore gift cards ↓</button>
+  </div>
+  <div class="hero-mark" aria-hidden="true">🎁</div>
+</section>
+
+<div class="stats" aria-label="Preview details">
+  <div class="stat"><b>₦ NGN</b><span>Planned local currency</span></div>
+  <div class="stat"><b>6 brands</b><span>Sample catalogue only</span></div>
+  <div class="stat"><b>Beta 01</b><span>First tester edition</span></div>
+</div>
+
+<section id="market">
+  <div class="section-head">
+    <div><h2>Popular gift cards</h2><div class="muted">Browse the sample catalogue</div></div>
+    <div class="searchrow"><input id="search" type="search" placeholder="Search gift cards…" aria-label="Search gift cards"></div>
+  </div>
+  <div class="filters" aria-label="Gift card categories">
+    <button class="filter active" data-filter="all" aria-pressed="true">All cards</button>
+    <button class="filter" data-filter="shopping" aria-pressed="false">Shopping</button>
+    <button class="filter" data-filter="gaming" aria-pressed="false">Gaming</button>
+    <button class="filter" data-filter="entertainment" aria-pressed="false">Entertainment</button>
+  </div>
+  <div class="grid" id="cards">
+    <article class="card" data-cat="shopping" data-name="Amazon"><div class="brand amazon">a</div><h3>Amazon</h3><p>Shopping &amp; digital goods</p><button class="btn secondary" onclick="showInfo('Amazon')">View details</button></article>
+    <article class="card" data-cat="shopping" data-name="Apple"><div class="brand apple"></div><h3>Apple Gift Card</h3><p>Apple services and products</p><button class="btn secondary" onclick="showInfo('Apple Gift Card')">View details</button></article>
+    <article class="card" data-cat="entertainment" data-name="Google Play"><div class="brand google">▶ Google Play</div><h3>Google Play</h3><p>Apps, games and digital content</p><button class="btn secondary" onclick="showInfo('Google Play')">View details</button></article>
+    <article class="card" data-cat="gaming" data-name="Steam"><div class="brand steam">STEAM</div><h3>Steam</h3><p>PC games and gaming content</p><button class="btn secondary" onclick="showInfo('Steam')">View details</button></article>
+    <article class="card" data-cat="gaming" data-name="PlayStation"><div class="brand playstation">PS</div><h3>PlayStation Store</h3><p>Games and add-ons</p><button class="btn secondary" onclick="showInfo('PlayStation Store')">View details</button></article>
+    <article class="card" data-cat="gaming" data-name="Xbox"><div class="brand xbox">XBOX</div><h3>Xbox</h3><p>Games and subscriptions</p><button class="btn secondary" onclick="showInfo('Xbox')">View details</button></article>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="test-title">
+  <h2 id="test-title">Your first beta test</h2>
+  <p>Try these checks on your phone and report anything confusing or broken.</p>
+  <ol class="steps">
+    <li>Search for “Steam” and confirm the matching card appears.</li>
+    <li>Choose the Gaming filter and check that only gaming cards remain.</li>
+    <li>Open a card’s details and confirm the preview notice is clear.</li>
+    <li>Try a different screen size or rotate your phone.</li>
+  </ol>
+</section>
+
+<section class="panel" id="feedback">
+  <h2>Send beta feedback</h2>
+  <p>Feedback is saved only in this browser until you export it. This preview does not send information to a server.</p>
+  <div class="feedback-grid">
+    <div><label for="rating">Overall experience</label><select id="rating"><option value="Great">Great</option><option value="Good">Good</option><option value="Okay">Okay</option><option value="Needs work">Needs work</option></select></div>
+    <div><label for="issue">What are you reporting?</label><select id="issue"><option>General feedback</option><option>Something is broken</option><option>Design suggestion</option><option>Missing feature</option></select></div>
+  </div>
+  <div style="margin-top:12px"><label for="comments">Your comments</label><textarea id="comments" maxlength="1500" placeholder="Tell us what worked well or what should be improved…"></textarea></div>
+  <div class="feedback-actions"><button class="btn" id="saveFeedback">Save feedback on this device</button><button class="btn secondary" id="exportFeedback">Export feedback</button></div>
+  <p class="small" id="feedbackStatus" role="status" aria-live="polite">No feedback saved yet.</p>
+</section>
+
+<section class="notice">
+  <b>Important — not a live store:</b> This is a testable frontend preview only. It does not sell or deliver gift cards, check balances, create accounts, accept payments, or connect to suppliers. Brand names are shown only as examples. Do not enter payment details, passwords, personal documents or gift-card codes here.
+</section>
+
+<section class="panel">
+  <h2>What must happen before real sales?</h2>
+  <ol class="steps">
+    <li>Confirm the business owner and appropriate adult support for contracts and financial accounts.</li>
+    <li>Obtain written authorization and supply terms from legitimate gift-card distributors.</li>
+    <li>Build a secure server, database and admin tools; keep supplier credentials off the app frontend.</li>
+    <li>Complete payment-provider onboarding and verify applicable Nigerian legal and regulatory requirements.</li>
+    <li>Implement secure order delivery, refunds, customer support, fraud controls and privacy protections.</li>
+    <li>Test real supplier fulfillment and payment reconciliation before enabling checkout.</li>
+  </ol>
+  <p class="small">A public launch for browsing/testing is different from launching a store that takes money. Do not advertise live sales until these requirements have been independently checked and completed.</p>
+</section>
+</main>
+<footer>GIFTLY © 2026 · Designed by <b style="color:var(--green)">ANDY YOUNG</b> · Closed beta preview 0.2</footer>
+
+<dialog id="info" aria-labelledby="modalTitle">
+  <button class="close" aria-label="Close" onclick="document.getElementById('info').close()">×</button>
+  <h2 id="modalTitle">Gift card</h2>
+  <p>This is a sample catalogue listing. Live availability, denominations, regional restrictions, pricing and redemption terms have not been verified.</p>
+  <p class="pill" style="display:inline-block">Purchases are disabled</p><br><br>
+  <button class="btn" onclick="document.getElementById('info').close()">Got it</button>
+</dialog>
+<script>
+'use strict';
+function showInfo(name){
+  document.getElementById('modalTitle').textContent=name;
+  document.getElementById('info').showModal();
+}
+let category='all';
+function update(){
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  document.querySelectorAll('.card').forEach(card=>{
+    const matchesCategory=category==='all'||card.dataset.cat===category;
+    const matchesSearch=card.dataset.name.toLowerCase().includes(q)||card.textContent.toLowerCase().includes(q);
+    card.hidden=!(matchesCategory&&matchesSearch);
+  });
+}
+document.querySelectorAll('.filter').forEach(button=>{
+  button.addEventListener('click',()=>{
+    document.querySelectorAll('.filter').forEach(item=>{
+      item.classList.remove('active');item.setAttribute('aria-pressed','false');
+    });
+    button.classList.add('active');button.setAttribute('aria-pressed','true');
+    category=button.dataset.filter;update();
+  });
+});
+document.getElementById('search').addEventListener('input',update);
+
+const storageKey='giftly_beta_feedback_v1';
+function getFeedback(){
+  try{return JSON.parse(localStorage.getItem(storageKey)||'[]')}catch(e){return []}
+}
+function renderFeedbackStatus(){
+  const count=getFeedback().length;
+  document.getElementById('feedbackStatus').textContent=count?`${count} feedback item(s) saved on this device.`:'No feedback saved yet.';
+}
+document.getElementById('saveFeedback').addEventListener('click',()=>{
+  const comments=document.getElementById('comments').value.trim();
+  if(!comments){document.getElementById('feedbackStatus').textContent='Please add a comment before saving.';return;}
+  const entries=getFeedback();
+  entries.push({rating:document.getElementById('rating').value,issue:document.getElementById('issue').value,comments,createdAt:new Date().toISOString()});
+  try{
+    localStorage.setItem(storageKey,JSON.stringify(entries));
+    document.getElementById('comments').value='';
+    renderFeedbackStatus();
+  }catch(e){document.getElementById('feedbackStatus').textContent='Could not save. Your browser storage may be full or disabled.';}
+});
+document.getElementById('exportFeedback').addEventListener('click',()=>{
+  const entries=getFeedback();
+  if(!entries.length){document.getElementById('feedbackStatus').textContent='There is no saved feedback to export yet.';return;}
+  const blob=new Blob([JSON.stringify({app:'GIFTLY Beta 0.2',feedback:entries},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='giftly-beta-feedback.json';a.click();URL.revokeObjectURL(url);
+});
+renderFeedbackStatus();
+</script>
+</body>
+</html>
